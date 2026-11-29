@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#06160E">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="SAFEQR">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<link rel="stylesheet" href="/style.css">
+<title>SAFEQR</title>
+</head>
+<body>
+<div id="app">
+
+  <header class="head">
+    <img src="/icon-192.png" alt="" width="46" height="46">
+    <div>
+      <div class="brand">SAFEQR</div>
+      <div class="caption">ЗАЩИТА ОТ МОШЕННИЧЕСТВА</div>
+    </div>
+    <button class="accessBtn" id="accessToggle" aria-label="Увеличить текст и кнопки">A+</button>
+  </header>
+
+  <main id="views">
+
+    <!-- ГЛАВНАЯ -->
+    <section class="page" id="p-home">
+      <div class="hero">
+        <div class="pill"><i class="dot"></i>Защита включена</div>
+        <div class="heroSmall">Проверяй,</div>
+        <div class="heroBig">ПРЕЖДЕ ЧЕМ НАЖАТЬ</div>
+        <div class="heroSub">Ссылки, QR-коды, платежи и сообщения</div>
+      </div>
+
+      <div class="card">
+        <div class="cardTitle">ПРОВЕРИТЬ ВСЁ СРАЗУ</div>
+        <div class="muted">Вставьте ссылку, текст СМС, реквизиты или содержимое QR.</div>
+        <textarea id="anyInput" rows="3" maxlength="4000" placeholder="Текст сообщения или ссылка"></textarea>
+        <div class="btnrow">
+          <button class="secondary" data-paste="anyInput">ВСТАВИТЬ</button>
+          <button class="primary grow2" data-check="anyInput">ПРОВЕРИТЬ</button>
+        </div>
+        <button class="secondary" data-go="messages">ПОМОЩНИК ПО СООБЩЕНИЯМ</button>
+      </div>
+
+      <div class="statsCard">
+        <div id="ringSlot"></div>
+        <div class="statCol">
+          <div class="statRow"><span class="statNum" id="stTotal">0</span><span class="statText">проверок</span></div>
+          <div class="statRow"><span class="statNum" id="stSafe">0</span><span class="statText">безопасных</span></div>
+          <div class="statRow"><span class="statNum" id="stBad">0</span><span class="statText">угроз найдено</span></div>
+        </div>
+      </div>
+
+      <div class="h2">БЫСТРАЯ ПРОВЕРКА</div>
+      <div class="quick">
+        <button class="quickBtn" data-go="links">ССЫЛКА</button>
+        <button class="quickBtn" data-go="qr">QR-КОД</button>
+        <button class="quickBtn" data-go="pay">ПЛАТЁЖ</button>
+      </div>
+
+      <div class="card">
+        <div class="h2 flush">СОВЕТ ДНЯ</div>
+        <div class="muted" id="tip"></div>
+      </div>
+
+      <div class="h2">ПОСЛЕДНИЕ ПРОВЕРКИ</div>
+      <div class="box" data-group="" data-limit="3"></div>
+    </section>
+
+    <!-- ССЫЛКИ -->
+    <section class="page" id="p-links" hidden>
+      <div class="title">ПРОВЕРКА ССЫЛОК</div>
+      <div class="muted">Вставьте адрес из сообщения, письма или соцсети.</div>
+      <input id="linkInput" type="text" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="https://">
+      <div class="btnrow">
+        <button class="secondary" data-paste="linkInput">ВСТАВИТЬ</button>
+        <button class="primary grow2" data-check="linkInput">ПРОВЕРИТЬ</button>
+      </div>
+      <div class="card info">
+        <div class="h2 flush">ТРЕВОЖНЫЕ ПРИЗНАКИ ССЫЛОК</div>
+        <div class="muted">—&nbsp; нет шифрования (http вместо https)</div>
+        <div class="muted">—&nbsp; в адресе цифры вместо названия или символ @</div>
+        <div class="muted">—&nbsp; знакомое название, но чужой домен: это подделка</div>
+        <div class="muted">—&nbsp; сокращённый адрес, который скрывает настоящий</div>
+        <div class="muted">—&nbsp; слова-приманки: «бонус», «подтвердите», «возврат»</div>
+      </div>
+      <div class="h2">НЕДАВНИЕ ПРОВЕРКИ</div>
+      <div class="box" data-group="link" data-limit="3"></div>
+    </section>
+
+    <!-- QR -->
+    <section class="page" id="p-qr" hidden>
+      <div class="title">СКАНЕР QR-КОДОВ</div>
+      <div class="muted">Наведите камеру на код, загрузите файл или вставьте скриншот.</div>
+      <div id="qrPanel"></div>
+      <div class="h2">НЕДАВНИЕ ПРОВЕРКИ</div>
+      <div class="box" data-group="" data-limit="3"></div>
+    </section>
+
+    <!-- ПЛАТЕЖИ -->
+    <section class="page" id="p-pay" hidden>
+      <div class="title">ПРОВЕРКА ПЛАТЕЖЕЙ</div>
+      <div class="muted">Отсканируйте QR платежа, загрузите скриншот или вставьте реквизиты.</div>
+      <div id="payPanel"></div>
+      <div class="h2">ИЛИ ВСТАВЬТЕ РЕКВИЗИТЫ</div>
+      <textarea id="payInput" rows="3" maxlength="4000" placeholder="Ссылка СБП, ST00012|Name=..., данные SEPA или UPI"></textarea>
+      <div class="btnrow">
+        <button class="secondary" data-paste="payInput">ВСТАВИТЬ</button>
+        <button class="primary grow2" data-check="payInput">ПРОВЕРИТЬ</button>
+      </div>
+      <div class="card info">
+        <div class="h2 flush">ПЕРЕД ОПЛАТОЙ ПРОВЕРЬТЕ</div>
+        <div class="muted">—&nbsp; имя получателя и сумму в приложении банка: они должны совпасть с кодом</div>
+        <div class="muted">—&nbsp; не наклеен ли код поверх настоящего (в кафе, на парковке, на двери)</div>
+        <div class="muted">—&nbsp; не торопят ли вас и не просят ли код из СМС</div>
+        <div class="muted">—&nbsp; поддерживаются СБП, квитанции ST00012, SEPA, UPI и криптоадреса</div>
+      </div>
+      <div class="h2">НЕДАВНИЕ ПРОВЕРКИ</div>
+      <div class="box" data-group="payment" data-limit="3"></div>
+    </section>
+
+
+    <!-- ПОМОЩНИК ПО СООБЩЕНИЯМ -->
+    <section class="page" id="p-messages" hidden>
+      <div class="title">ПОМОЩНИК SAFEQR</div>
+      <div class="assistantIntro">
+        <div class="assistantBadge">✓</div>
+        <div><b>Проверим сообщение вместе</b><div class="muted">Вставьте SMS, письмо или текст из мессенджера. Помощник объяснит простыми словами, что настораживает и что делать.</div></div>
+      </div>
+      <div class="card">
+        <label for="messageInput" class="cardTitle">ТЕКСТ СООБЩЕНИЯ</label>
+        <textarea id="messageInput" rows="6" maxlength="4000" placeholder="Например: Вам звонит служба безопасности банка... Вставьте сообщение целиком"></textarea>
+        <div class="btnrow">
+          <button class="secondary" data-paste="messageInput">ВСТАВИТЬ</button>
+          <button class="secondary" id="voiceInput">🎙 ДИКТОВАТЬ</button>
+        </div>
+        <button class="primary" id="analyzeMessage">ПРОВЕРИТЬ СООБЩЕНИЕ</button>
+        <button class="ghost" id="clearMessage">ОЧИСТИТЬ ТЕКСТ</button>
+      </div>
+      <div id="assistantResult" class="assistantResult" hidden></div>
+      <div class="card info">
+        <div class="h2 flush">ВАЖНО ДЛЯ ВАШЕЙ БЕЗОПАСНОСТИ</div>
+        <div class="muted">Не вставляйте сюда пароли, коды подтверждения, номера карт или другие секретные данные. Текст отправляется на сервер SafeQR для проверки, но не передаётся стороннему AI-сервису.</div>
+      </div>
+      <div class="card info">
+        <div class="h2 flush">ЕСЛИ СООБЩЕНИЕ ПУГАЕТ ИЛИ ТОРOПИТ</div>
+        <div class="muted">1. Не отвечайте и ничего не нажимайте.</div>
+        <div class="muted">2. Не сообщайте коды, пароли и данные карты.</div>
+        <div class="muted">3. Свяжитесь с организацией по номеру с её официального сайта или карты.</div>
+        <div class="muted">4. Попросите близкого человека помочь проверить сообщение.</div>
+      </div>
+    <button class="secondary" id="speakTips">🔊 ПРОЧИТАТЬ СОВЕТЫ ВСЛУХ</button>
+  </section>
+
+    <!-- ИСТОРИЯ -->
+    <section class="page" id="p-history" hidden>
+      <div class="title">ИСТОРИЯ ПРОВЕРОК</div>
+      <div class="box" data-group="" data-limit="60"></div>
+      <button class="secondary" id="btnClear">ОЧИСТИТЬ ИСТОРИЮ</button>
+    </section>
+
+    <!-- ВСТРОЕННЫЙ БРАУЗЕР SAFEQR -->
+    <section class="page" id="p-browser" hidden>
+      <button class="ghost" id="browserBack">‹&nbsp;&nbsp; К РЕЗУЛЬТАТУ ПРОВЕРКИ</button>
+      <div class="title">БРАУЗЕР SAFEQR</div>
+      <div class="browserNotice"><b>Проверяйте внимательно.</b> SAFEQR не гарантирует безопасность сайта. Не вводите пароли, коды из СМС или данные карты, если сомневаетесь.</div>
+      <div class="browserCheck" id="browserCheck" role="status">Перед открытием проверим адрес и возможные перенаправления.</div>
+      <div class="browserDomain" id="browserDomain">АДРЕС: —</div>
+      <div class="browserBar">
+        <input id="browserAddress" type="url" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="https://сайт.ru">
+        <button class="primary" id="browserGo">ПЕРЕЙТИ</button>
+      </div>
+      <div class="btnrow browserActions">
+        <button class="secondary" id="browserReload">ОБНОВИТЬ</button>
+        <button class="secondary" id="browserExternal">ОТКРЫТЬ В SAFARI</button>
+      </div>
+      <div class="browserFrameWrap"><iframe id="browserFrame" title="Просмотр сайта" referrerpolicy="no-referrer"></iframe></div>
+      <div class="muted">Некоторые сайты запрещают открытие внутри SAFEQR. В таком случае используйте «Открыть в Safari».</div>
+    </section>
+
+    <!-- РЕЗУЛЬТАТ -->
+    <section class="page" id="p-result" hidden>
+      <button class="ghost" id="btnBack">‹&nbsp;&nbsp; НАЗАД</button>
+      <div class="page" id="resBody"></div>
+    </section>
+
+  </main>
+
+  <div class="tabwrap">
+    <nav class="tabbar" id="tabbar">
+      <button class="tab" data-tab="home">ГЛАВНАЯ</button>
+      <button class="tab" data-tab="links">ССЫЛКИ</button>
+      <button class="tab" data-tab="qr">QR</button>
+      <button class="tab" data-tab="pay">ПЛАТ.</button>
+      <button class="tab" data-tab="messages">ПОМОЩЬ</button>
+      <button class="tab" data-tab="history">ИСТ.</button>
+    </nav>
+  </div>
+  <div id="toast" hidden></div>
+</div>
+<script src="/app.js"></script>
+</body>
+</html>

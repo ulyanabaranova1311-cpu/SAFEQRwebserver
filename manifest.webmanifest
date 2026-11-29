@@ -1,0 +1,14 @@
+{
+  "name": "SAFEQR",
+  "short_name": "SAFEQR",
+  "description": "Проверка QR-кодов и ссылок на мошенничество",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#05140D",
+  "theme_color": "#06160E",
+  "lang": "ru",
+  "icons": [
+    {"src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}
+  ]
+}

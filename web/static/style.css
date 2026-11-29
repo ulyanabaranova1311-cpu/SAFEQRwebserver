@@ -1,0 +1,180 @@
+@font-face{font-family:Montserrat;font-weight:400;src:url(/fonts/Montserrat-Regular.ttf)}
+@font-face{font-family:Montserrat;font-weight:600;src:url(/fonts/Montserrat-SemiBold.ttf)}
+@font-face{font-family:Montserrat;font-weight:700 800;src:url(/fonts/Montserrat-Bold.ttf)}
+:root{--cream:#FFF1DC;--o:#FF6A00;--ol:#FF9A2E;--amber:#D9792B}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0;background:#05140D;color:var(--cream);
+  font-family:Montserrat,"Segoe UI",system-ui,sans-serif;font-size:13px}
+button,input,textarea{font-family:inherit;color:inherit}
+
+/* «телефон» по центру, на всю высоту экрана */
+#app{position:relative;height:100dvh;width:100%;max-width:390px;margin:0 auto;display:flex;flex-direction:column;overflow:hidden;
+  background:
+    radial-gradient(circle 258px at 100% 0,rgba(255,106,0,.2),rgba(255,106,0,0)),
+    radial-gradient(circle 387px at 100% 85%,rgba(217,121,43,.49),rgba(217,121,43,0)),
+    radial-gradient(circle 408px at 0 0,rgba(217,121,43,.59),rgba(217,121,43,0)),
+    linear-gradient(to bottom right,#06160E,#0C2B1C 50%,#051108)}
+/* на компьютере: окно 390x800 по центру, как настольное приложение */
+@media(min-width:600px) and (min-height:560px){
+  body{display:grid;place-items:center;
+    background:radial-gradient(circle at 50% 30%,#0B1F15,#040C08 70%)}
+  #app{height:min(800px,calc(100dvh - 32px));border-radius:14px;margin:0;
+    border:1px solid rgba(217,121,43,.35);box-shadow:0 20px 60px rgba(0,0,0,.65)}
+}
+
+.head{display:flex;align-items:center;gap:12px;padding:calc(16px + env(safe-area-inset-top)) 22px 4px}
+.head img{border-radius:11px;flex:none}
+.brand{font-size:20px;font-weight:700;line-height:1.2}
+.caption{font-size:9px;font-weight:700;color:var(--ol);letter-spacing:.04em}
+
+#views{flex:1;overflow-y:auto;overflow-x:hidden;padding:6px 14px 14px 20px;-webkit-overflow-scrolling:touch}
+#views::-webkit-scrollbar{width:6px}
+#views::-webkit-scrollbar-thumb{background:rgba(217,121,43,.59);border-radius:3px}
+.page{display:flex;flex-direction:column;gap:12px}
+
+/* текст */
+.title{font-size:22px;font-weight:800}
+.h2{font-size:11px;font-weight:700;color:var(--ol)}
+.h2.flush{margin:0}
+.cardTitle{font-size:15px;font-weight:800}
+.muted{font-size:12px;color:rgba(255,241,220,.65);line-height:1.45}
+
+/* карточки */
+.card,.check{border-radius:24px;padding:16px 18px;display:flex;flex-direction:column;gap:8px;
+  background:linear-gradient(to bottom right,rgba(9,50,36,.95),rgba(52,42,22,.95));
+  border:1px solid rgba(217,121,43,.47)}
+.card.info{gap:7px}
+.check{border-radius:18px;padding:12px 14px;gap:3px;
+  background:linear-gradient(to bottom right,rgba(9,50,36,.84),rgba(52,42,22,.84));
+  border-color:rgba(217,121,43,.31)}
+
+/* главный экран */
+.hero{border-radius:28px;min-height:172px;padding:20px 22px 22px;display:flex;flex-direction:column;gap:2px;
+  background:linear-gradient(to bottom right,#FF6A00,#FF9A2E 38%,#E8590C 55%,#0B4A33)}
+.pill{align-self:flex-start;display:flex;align-items:center;gap:8px;font-size:11px;font-weight:700;color:#fff;
+  background:rgba(6,34,25,.37);border-radius:2px;padding:5px 14px 5px 12px;margin-bottom:12px}
+.dot{width:8px;height:8px;border-radius:50%;background:#3DDC97;display:block}
+.heroSmall{font-size:14px;font-weight:700;color:#FFF3E6}
+.heroBig{font-size:25px;font-weight:800;color:#fff;line-height:1.15}
+.heroSub{font-size:12px;color:#FFF3E6;margin-top:6px}
+
+.statsCard{border-radius:26px;padding:16px 22px;display:flex;align-items:center;gap:20px;
+  background:radial-gradient(circle 300px at 100% 0,rgba(217,121,43,.59),rgba(217,121,43,0)),
+    linear-gradient(to bottom right,#0E5A40,#072A1E);border:1px solid rgba(255,255,255,.09)}
+.statCol{flex:1;display:flex;flex-direction:column;gap:6px}
+.statRow{display:flex;align-items:baseline;gap:8px}
+.statNum{font-size:22px;font-weight:800;color:var(--ol);min-width:26px}
+.statText{font-size:12px;font-weight:700}
+.ring{position:relative;width:104px;height:104px;flex:none}
+.ring svg,.gauge svg{display:block;transform:rotate(-90deg)}
+.ring .t{position:absolute;inset:0;display:grid;place-items:center;font-size:17px;font-weight:700}
+.gauge{position:relative;width:112px;height:112px;flex:none}
+.gauge .t{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.gauge .n{font-size:22px;font-weight:700}
+.gauge .r{font-size:8px;font-weight:700;margin-top:5px}
+
+.quick{display:flex;gap:10px}
+.quickBtn{flex:1;font-size:11px;font-weight:700;padding:20px 4px;border-radius:18px;cursor:pointer;
+  background:linear-gradient(to bottom right,rgba(9,50,36,.95),rgba(52,42,22,.95));
+  border:1px solid rgba(217,121,43,.47);border-bottom:3px solid var(--o)}
+.quickBtn:active{background:rgba(217,121,43,.31)}
+
+/* кнопки и поля */
+button{cursor:pointer}
+.primary,.secondary{font-size:12px;font-weight:700;padding:13px 16px;border-radius:2px;width:100%;text-align:center}
+.primary{border:none;color:#fff;background:linear-gradient(to bottom right,var(--o),var(--ol))}
+.primary:active{background:linear-gradient(to bottom right,var(--ol),#FFB04D)}
+.primary:disabled{background:rgba(255,255,255,.07);color:rgba(255,241,220,.35)}
+.secondary{background:transparent;border:2px solid var(--ol);color:var(--ol);padding:11px 14px;display:block}
+.secondary:active{background:rgba(255,138,31,.18)}
+.secondary:disabled{border-color:rgba(255,255,255,.1);color:rgba(255,241,220,.35)}
+.ghost{border-radius:0;background:none;border:none;color:var(--ol);font-size:12px;font-weight:700;padding:8px 4px;text-align:left;align-self:flex-start}
+.btnrow{display:flex;gap:10px}
+.btnrow>*{flex:1}.btnrow>.grow2{flex:2}
+input,textarea{width:100%;font-size:12px;background:rgba(255,255,255,.055);
+  border:2px solid rgba(217,121,43,.55);border-radius:18px;padding:11px 14px;resize:none}
+input:focus,textarea:focus{outline:none;border-color:var(--o)}
+input::placeholder,textarea::placeholder{color:rgba(255,241,220,.4)}
+@media(pointer:coarse){input,textarea{font-size:16px}}
+
+/* сканер */
+.preview{position:relative;aspect-ratio:346/220;width:100%;border-radius:20px;overflow:hidden;display:grid;place-items:center;
+  background:rgba(0,0,0,.37);border:1px solid rgba(255,138,31,.35);text-align:center;
+  font-size:12px;color:rgba(255,241,220,.59);line-height:1.5}
+.preview video,.preview img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:18px}
+.preview .corners{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.scan{display:flex;flex-direction:column;gap:10px}
+
+/* история */
+.row{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:18px;cursor:pointer;
+  background:linear-gradient(to bottom right,rgba(9,50,36,.84),rgba(52,42,22,.84));
+  border:1px solid rgba(217,121,43,.31)}
+.row:active{background:rgba(217,121,43,.27)}
+.row .d{width:12px;height:12px;border-radius:50%;flex:none}
+.row .c{min-width:0;display:flex;flex-direction:column;gap:1px}
+.row .top{font-size:10px;font-weight:700}
+.row .txt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.box{display:flex;flex-direction:column;gap:8px}
+
+/* результат */
+.verdictCard{border-radius:24px;padding:16px 18px;display:flex;flex-direction:column;gap:12px}
+.vtop{display:flex;align-items:center;gap:16px}
+.vcol{display:flex;flex-direction:column;gap:2px;min-width:0}
+.verdict{font-size:24px;font-weight:800;line-height:1.15}
+.alarm{border-radius:16px;padding:13px 16px 14px;display:flex;flex-direction:column;gap:6px;align-items:stretch}
+.spill{align-self:flex-start;font-size:10px;font-weight:700;border-radius:9px;padding:3px 10px}
+.checkTitle{font-size:13px;font-weight:700;line-height:1.35}
+.hint{margin-top:2px;padding:9px 12px 10px;border-left:3px solid var(--amber);border-radius:6px;background:rgba(217,121,43,.15);
+  display:flex;flex-direction:column;gap:3px}
+.hintTitle{font-size:10px;font-weight:700;color:var(--ol)}
+.hintText{font-size:11px;color:rgba(255,241,220,.78);line-height:1.45}
+.okrow{flex-direction:row;gap:10px;align-items:flex-start}
+.okrow .mk{color:#3DDC97;font-size:16px;font-weight:700;line-height:1.1}
+.okrow .bd{display:flex;flex-direction:column;gap:3px}
+.advrow{flex-direction:row;gap:12px;align-items:flex-start;padding:12px 16px 12px 14px}
+.bignum{flex:none;width:26px;height:26px;border-radius:13px;display:grid;place-items:center;font-size:12px;font-weight:700;color:#fff;
+  background:linear-gradient(to bottom right,var(--o),var(--ol))}
+.advrow .tx{font-size:12px;line-height:1.45}
+.detailKey{font-size:10px;font-weight:700;color:var(--ol);margin-top:8px}
+.detailKey:first-child{margin-top:0}
+.detailVal{font-size:12px;word-break:break-all;user-select:text;-webkit-user-select:text}
+.legend{display:flex;gap:10px;align-items:flex-start;margin-bottom:6px}
+.legend .ld{width:10px;height:10px;border-radius:50%;margin-top:3px;flex:none}
+.legend .lt{font-size:11px;font-weight:700}
+
+/* нижняя панель */
+.tabwrap{padding:4px 14px calc(12px + env(safe-area-inset-bottom))}
+.tabbar{height:58px;display:flex;gap:2px;padding:6px;border-radius:29px;background:#06241A;border:1px solid rgba(217,121,43,.59)}
+.tab{flex:1;min-width:0;border:none;background:none;border-radius:23px;padding:0;font-size:10px;font-weight:700;
+  color:rgba(255,241,220,.59)}
+.tab.active{color:#fff;background:linear-gradient(to bottom right,#FF6A00,#FF9A2E)}
+
+#toast{position:absolute;left:20px;right:20px;bottom:92px;z-index:5;padding:12px 16px;border-radius:16px;font-size:12px;
+  line-height:1.4;background:#0A3526;border:1px solid var(--ol);box-shadow:0 8px 24px rgba(0,0,0,.5)}
+
+/* встроенный браузер SAFEQR */
+.browserNotice{border:1px solid rgba(255,176,32,.45);background:rgba(255,176,32,.09);border-radius:16px;padding:12px 14px;font-size:11px;line-height:1.5;color:rgba(255,241,220,.8)}
+.browserNotice b{display:block;color:#FFB020;margin-bottom:3px}
+.browserBar{display:flex;gap:8px;align-items:stretch}
+.browserBar input{min-width:0;flex:1;border-radius:14px}
+.browserBar button{width:auto;flex:none;padding:12px 13px}
+.browserFrameWrap{height:min(55vh,480px);min-height:300px;border:1px solid rgba(217,121,43,.4);border-radius:16px;overflow:hidden;background:#fff}
+.browserFrameWrap iframe{width:100%;height:100%;border:0;background:white}
+.browserActions button{font-size:10px;padding:10px 8px}
+
+.browserCheck{border:1px solid rgba(61,220,151,.3);background:rgba(61,220,151,.07);border-radius:14px;padding:10px 12px;font-size:11px;line-height:1.45;color:rgba(230,255,245,.84)}
+.browserCheck.warn{border-color:rgba(255,176,32,.45);background:rgba(255,176,32,.09);color:#ffe2ad}
+.browserCheck.loading{border-color:rgba(217,121,43,.4);background:rgba(217,121,43,.08)}
+.browserCheck.ok{border-color:rgba(61,220,151,.35)}
+.browserDomain{font-size:10px;letter-spacing:.04em;color:var(--muted);overflow-wrap:anywhere}
+
+/* Обновление: помощник по сообщениям и доступность */
+.head{gap:10px}.head>div{flex:1}.accessBtn{width:44px;height:44px;flex:none;border-radius:12px;border:2px solid var(--ol);background:rgba(255,255,255,.07);font-size:17px;font-weight:800;color:#fff}
+.assistantIntro{display:flex;gap:12px;align-items:flex-start;padding:15px;border-radius:18px;border:1px solid rgba(61,220,151,.35);background:rgba(61,220,151,.08)}
+.assistantBadge{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#138657;color:white;font-size:21px;font-weight:800}
+.assistantResult{display:flex;flex-direction:column;gap:10px}
+.assistantBubble{border:1px solid rgba(255,154,46,.42);background:linear-gradient(135deg,rgba(9,50,36,.94),rgba(52,42,22,.94));border-radius:18px;padding:15px;display:flex;flex-direction:column;gap:9px;line-height:1.55}
+.assistantHeader{font-size:11px;font-weight:800;letter-spacing:.04em}.assistantVerdict{font-size:17px;font-weight:800}.assistantScore{align-self:flex-start;border:1px solid;border-radius:12px;padding:7px 10px;font-size:12px;font-weight:800}.assistantBullet{font-size:13px;line-height:1.5}.assistantBubble .btnrow{flex-direction:column}
+.tabbar{overflow-x:auto;scrollbar-width:none}.tabbar::-webkit-scrollbar{display:none}.tab{font-size:9px;padding:0 3px;white-space:nowrap}
+body.largeText #app{max-width:460px}body.largeText #views{padding-left:16px;padding-right:16px}body.largeText .muted,body.largeText textarea,body.largeText input,body.largeText .assistantBullet,body.largeText .checkTitle,body.largeText .detailVal{font-size:16px!important;line-height:1.6}body.largeText .title{font-size:26px}body.largeText .h2,body.largeText .cardTitle{font-size:15px}body.largeText button{font-size:15px!important;min-height:50px;padding:14px 12px}body.largeText .tab{font-size:11px!important}
